@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Météo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-sA+e2Gk8T9f3kYk0kS4o2b0kYb1g2VYJf9Z8+3y0+7M=" crossorigin=""/>
+</head>
+<body>
+
+    <!-- Header & Nav modèn -->
+    <header>
+        <div class="logo-area">
+            <span class="icon">☁️</span>
+            <h1>Weather Dashboard</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Dashboard</a></li>
+                <li><a href="#">Forecast</a></li>
+                <li><a href="#">Map</a></li>
+                <li><a href="#">Alerts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Kontni Prensipal -->
+    <main>
+        <!-- Seksyon Chèche a -->
+        <section class="chache-seksyon">
+            <form id="weatherForm" novalidate>
+                <div class="input-container">
+                    <label for="cityInput" class="sr-only">Saisir le nom d'une ville</label>
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Entrez le nom d'une ville (ex: Jacmel)..." 
+                        autocomplete="off"
+                    >
+                    <button type="submit">Rechercher</button>
+                </div>
+                <!-- Mesaj Erè pou Aksesibilite (A11y) -->
+                <div id="error-message" class="error-text" role="alert"></div>
+            </form>
+        </section>
+
+        <!-- Seksyon Rezilta (Station Météo) -->
+        <section class="rezilta-seksyon">
+            <!-- Spinner / Endikatè Chajman -->
+            <div id="loading" class="loading-hidden">
+                <div class="spinner"></div>
+                <p>Chargement des données météo...</p>
+            </div>
+
+            <!-- Kat Météo a (ap kache okòmansman) -->
+            <div id="weatherCard" class="card-hidden">
+                <div class="location-box">
+                    <span class="geo-icon">📍</span>
+                    <h2 id="cityName">--</h2>
+                </div>
+                <p class="sub-title">Current Weather</p>
+
+                <div class="temp-box">
+                    <span id="weatherIcon" class="status-icon">☀️</span>
+                    <div class="temp-display">
+                        <span id="temperature">--</span>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <span class="detail-icon">🌤️</span>
+                        <div class="detail-info">
+                            <span id="weatherStatus" class="detail-value">--</span>
+                            <span class="detail-label">Condition</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">💨</span>
+                        <div class="detail-info">
+                            <span id="windSpeed" class="detail-value">--</span>
+                            <span class="detail-label">Wind Speed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="update-time">
+                    <p>🕒 Updated just now</p>
+                </div>
+                <div id="map" class="map-hidden" aria-label="Carte de localisation"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ISTEAH - LOG3500. Tout dwa rezève.</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j8kM2b8m3g3Yk1b6s8kK9j4H6V0Yb3Z9c3P0y+M=" crossorigin=""></script>
+    <!-- Koneksyon ak JavaScript la -->
+    <script src="js/app.js"></script>
+</body>
+</html>

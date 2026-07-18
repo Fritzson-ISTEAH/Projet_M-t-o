@@ -1,0 +1,300 @@
+/* Konfigirasyon Jeneral */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #b0d4ff 0%, #eef5fc 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #2c3e50;
+}
+
+/* Header & Navigasyon */
+header {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-area h1 {
+    font-size: 1.3rem;
+    color: #1a365d;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+nav a.active, nav a:hover {
+    color: #1d4ed8;
+    border-bottom: 2px solid #1d4ed8;
+}
+
+/* Kontni Prensipal */
+main {
+    flex: 1;
+    max-width: 800px;
+    width: 90%;
+    margin: 40px auto;
+}
+
+/* Fòmilè Chèche a */
+.chache-seksyon {
+    margin-bottom: 30px;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    font-size: 1rem;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #3b82f6;
+}
+
+/* Lè gen erè (A11y) */
+input[aria-invalid="true"] {
+    border-color: #ef4444 !important;
+    background-color: #fef2f2;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #350cca;
+}
+
+/* Kat Rezilta Météo a */
+#weatherCard {
+    background: rgb(247, 243, 243);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+.card-hidden {
+    display: none !important;
+}
+
+.location-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.location-box h2 {
+    font-size: 2.2rem;
+    color: #1e293b;
+}
+
+.sub-title {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.temp-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.status-icon {
+    font-size: 4.5rem;
+}
+
+.temp-display {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Gril Detay yo */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    padding-top: 25px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 16px;
+}
+
+.detail-icon {
+    font-size: 1.8rem;
+}
+
+.detail-info {
+    text-align: left;
+}
+
+.detail-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.update-time {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* Carte Leaflet */
+#map {
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+.map-hidden {
+    display: none !important;
+}
+
+/* Spinner Chajman */
+#loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.loading-hidden {
+    display: none !important;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #2563eb;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Footer */
+footer {
+    background-color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: auto;
+}
+
+/* Klas pou kache eleman ki itil pou ekran lektè sèlman (A11y) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Responsivite (Media Queries) */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .input-container {
+        flex-direction: column;
+    }
+    button {
+        padding: 12px;
+    }
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    .temp-display {
+        font-size: 3.5rem;
+    }
+}
